@@ -408,6 +408,10 @@ class const MeDetailed({
   final bool autoSensitive = false,
   required final bool carefulBot,
   required final bool autoAcceptFollowed,
+  // Added in Misskey 2026.10.1
+  final int? followApprovalLocalSeconds,
+  // Added in Misskey 2026.10.1
+  final int? followApprovalRemoteSeconds,
   final bool? preventAiLearning,
   // Added in Misskey 12.60.0
   final bool noCrawle = false,

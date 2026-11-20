@@ -659,6 +659,10 @@ MeDetailed _$MeDetailedFromJson(Map<String, dynamic> json) => MeDetailed(
   autoSensitive: json['autoSensitive'] as bool? ?? false,
   carefulBot: json['carefulBot'] as bool,
   autoAcceptFollowed: json['autoAcceptFollowed'] as bool,
+  followApprovalLocalSeconds: (json['followApprovalLocalSeconds'] as num?)
+      ?.toInt(),
+  followApprovalRemoteSeconds: (json['followApprovalRemoteSeconds'] as num?)
+      ?.toInt(),
   preventAiLearning: json['preventAiLearning'] as bool?,
   noCrawle: json['noCrawle'] as bool? ?? false,
   isExplorable: json['isExplorable'] as bool? ?? false,
@@ -802,6 +806,8 @@ Map<String, dynamic> _$MeDetailedToJson(
   'autoSensitive': instance.autoSensitive,
   'carefulBot': instance.carefulBot,
   'autoAcceptFollowed': instance.autoAcceptFollowed,
+  'followApprovalLocalSeconds': ?instance.followApprovalLocalSeconds,
+  'followApprovalRemoteSeconds': ?instance.followApprovalRemoteSeconds,
   'preventAiLearning': ?instance.preventAiLearning,
   'noCrawle': instance.noCrawle,
   'isExplorable': instance.isExplorable,

@@ -26,6 +26,8 @@ class const IUpdateRequest({
   final bool? publicReactions,
   final bool? carefulBot,
   final bool? autoAcceptFollowed,
+  final int? followApprovalLocalSeconds,
+  final int? followApprovalRemoteSeconds,
   final bool? noCrawle,
   final bool? preventAiLearning,
   final bool? requireSigninToViewContents,

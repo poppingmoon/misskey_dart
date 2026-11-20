@@ -29,6 +29,10 @@ IUpdateRequest _$IUpdateRequestFromJson(
   publicReactions: json['publicReactions'] as bool?,
   carefulBot: json['carefulBot'] as bool?,
   autoAcceptFollowed: json['autoAcceptFollowed'] as bool?,
+  followApprovalLocalSeconds: (json['followApprovalLocalSeconds'] as num?)
+      ?.toInt(),
+  followApprovalRemoteSeconds: (json['followApprovalRemoteSeconds'] as num?)
+      ?.toInt(),
   noCrawle: json['noCrawle'] as bool?,
   preventAiLearning: json['preventAiLearning'] as bool?,
   requireSigninToViewContents: json['requireSigninToViewContents'] as bool?,
@@ -109,6 +113,8 @@ Map<String, dynamic> _$IUpdateRequestToJson(
   'publicReactions': ?instance.publicReactions,
   'carefulBot': ?instance.carefulBot,
   'autoAcceptFollowed': ?instance.autoAcceptFollowed,
+  'followApprovalLocalSeconds': ?instance.followApprovalLocalSeconds,
+  'followApprovalRemoteSeconds': ?instance.followApprovalRemoteSeconds,
   'noCrawle': ?instance.noCrawle,
   'preventAiLearning': ?instance.preventAiLearning,
   'requireSigninToViewContents': ?instance.requireSigninToViewContents,
