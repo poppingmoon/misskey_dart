@@ -52,7 +52,7 @@ abstract mixin class $PageCopyWith<$Res>  {
   factory $PageCopyWith(Page value, $Res Function(Page) _then) = _$PageCopyWithImpl;
 @useResult
 $Res call({
- String id,@DateTimeConverter() DateTime createdAt,@DateTimeConverter() DateTime updatedAt, String userId, UserLite user,@PageContentConverter() List<AbstractPageContent> content, List<Map<String, dynamic>>? variables, String title, String name, String? summary, bool? hideTitleWhenPinned, bool? alignCenter, String? font, String? script, String? eyeCatchingImageId, DriveFile? eyeCatchingImage, List<DriveFile>? attachedFiles, int? likedCount, bool? isLiked,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) PageVisibility? visibility
+ String id,@DateTimeConverter() DateTime createdAt,@DateTimeConverter() DateTime updatedAt, String userId, UserLite user, List<PageContent> content, List<Map<String, dynamic>>? variables, String title, String name, String? summary, bool? hideTitleWhenPinned, bool? alignCenter, String? font, String? script, String? eyeCatchingImageId, DriveFile? eyeCatchingImage, List<DriveFile>? attachedFiles, int? likedCount, bool? isLiked,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) PageVisibility? visibility
 });
 
 
@@ -77,7 +77,7 @@ as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore
 as DateTime,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
 as UserLite,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
-as List<AbstractPageContent>,variables: freezed == variables ? _self.variables : variables // ignore: cast_nullable_to_non_nullable
+as List<PageContent>,variables: freezed == variables ? _self.variables : variables // ignore: cast_nullable_to_non_nullable
 as List<Map<String, dynamic>>?,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,summary: freezed == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
@@ -120,47 +120,154 @@ $DriveFileCopyWith<$Res>? get eyeCatchingImage {
 
 
 
+PageContent _$PageContentFromJson(
+  Map<String, dynamic> json
+) {
+        switch (json['type']) {
+                  case 'text':
+          return PageText.fromJson(
+            json
+          );
+                case 'section':
+          return PageSection.fromJson(
+            json
+          );
+                case 'image':
+          return PageImage.fromJson(
+            json
+          );
+                case 'note':
+          return PageNote.fromJson(
+            json
+          );
+        
+          default:
+            return PageUnknown.fromJson(
+  json
+);
+        }
+      
+}
 
 /// @nodoc
-mixin _$PageText {
+mixin _$PageContent {
 
-
-/// Create a copy of PageText
+ String? get id;
+/// Create a copy of PageContent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$PageTextCopyWith<PageText> get copyWith => _$PageTextCopyWithImpl<PageText>(this as PageText, _$identity);
+$PageContentCopyWith<PageContent> get copyWith => _$PageContentCopyWithImpl<PageContent>(this as PageContent, _$identity);
 
+  /// Serializes this PageContent to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  final _this = this as PageText;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PageText&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.text, _this.text) || other.text == _this.text));
+  final _this = this as PageContent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PageContent&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-  final _this = this as PageText;
-  return Object.hash(runtimeType,_this.id,_this.type,_this.text);
+  final _this = this as PageContent;
+  return Object.hash(runtimeType,_this.id);
 }
 
 @override
 String toString() {
-  final _this = this as PageText;
-  return 'PageText(id: ${_this.id}, type: ${_this.type}, text: ${_this.text})';
+  final _this = this as PageContent;
+  return 'PageContent(id: ${_this.id})';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $PageTextCopyWith<$Res>  {
-  factory $PageTextCopyWith(PageText value, $Res Function(PageText) _then) = _$PageTextCopyWithImpl;
+abstract mixin class $PageContentCopyWith<$Res>  {
+  factory $PageContentCopyWith(PageContent value, $Res Function(PageContent) _then) = _$PageContentCopyWithImpl;
 @useResult
 $Res call({
-@override String? id,@override PageContentType? type,@override String? text
+ String? id
+});
+
+
+
+
+}
+/// @nodoc
+class _$PageContentCopyWithImpl<$Res>
+    implements $PageContentCopyWith<$Res> {
+  _$PageContentCopyWithImpl(this._self, this._then);
+
+  final PageContent _self;
+  final $Res Function(PageContent) _then;
+
+/// Create a copy of PageContent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,}) {
+  return _then(_self.copyWith(
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+
+/// @nodoc
+@JsonSerializable()
+
+class PageText implements PageContent {
+  const PageText({this.id, this.text,  String? $type}): $type = $type ?? 'text';
+  factory PageText.fromJson(Map<String, dynamic> json) => _$PageTextFromJson(json);
+
+@override final  String? id;
+ final  String? text;
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+/// Create a copy of PageContent
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PageTextCopyWith<PageText> get copyWith => _$PageTextCopyWithImpl<PageText>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PageTextToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PageText&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,text);
+}
+
+@override
+String toString() {
+    return 'PageContent.text(id: $id, text: $text)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PageTextCopyWith<$Res> implements $PageContentCopyWith<$Res> {
+  factory $PageTextCopyWith(PageText value, $Res Function(PageText) _then) = _$PageTextCopyWithImpl;
+@override @useResult
+$Res call({
+ String? id, String? text
 });
 
 
@@ -175,62 +282,78 @@ class _$PageTextCopyWithImpl<$Res>
   final PageText _self;
   final $Res Function(PageText) _then;
 
-/// Create a copy of PageText
+/// Create a copy of PageContent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? type = freezed,Object? text = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? text = freezed,}) {
   return _then(PageText(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as PageContentType?,text: freezed == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String?,text: freezed == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
 
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class PageSection implements PageContent {
+  const PageSection({this.id, this.title,  List<PageContent>? children,  String? $type}): _children = children,$type = $type ?? 'section';
+  factory PageSection.fromJson(Map<String, dynamic> json) => _$PageSectionFromJson(json);
+
+@override final  String? id;
+ final  String? title;
+ final  List<PageContent>? _children;
+ List<PageContent>? get children {
+  final value = _children;
+  if (value == null) return null;
+  if (_children is EqualUnmodifiableListView) return _children;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
 }
 
 
+@JsonKey(name: 'type')
+final String $type;
 
 
-/// @nodoc
-mixin _$PageSection {
-
-
-/// Create a copy of PageSection
+/// Create a copy of PageContent
 /// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
+@override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$PageSectionCopyWith<PageSection> get copyWith => _$PageSectionCopyWithImpl<PageSection>(this as PageSection, _$identity);
+$PageSectionCopyWith<PageSection> get copyWith => _$PageSectionCopyWithImpl<PageSection>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$PageSectionToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
-  final _this = this as PageSection;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PageSection&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.title, _this.title) || other.title == _this.title)&&const DeepCollectionEquality().equals(other.children, _this.children));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PageSection&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&const DeepCollectionEquality().equals(other.children, _children));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-  final _this = this as PageSection;
-  return Object.hash(runtimeType,_this.id,_this.type,_this.title,const DeepCollectionEquality().hash(_this.children));
+    return Object.hash(runtimeType,id,title,const DeepCollectionEquality().hash(_children));
 }
 
 @override
 String toString() {
-  final _this = this as PageSection;
-  return 'PageSection(id: ${_this.id}, type: ${_this.type}, title: ${_this.title}, children: ${_this.children})';
+    return 'PageContent.section(id: $id, title: $title, children: $children)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $PageSectionCopyWith<$Res>  {
+abstract mixin class $PageSectionCopyWith<$Res> implements $PageContentCopyWith<$Res> {
   factory $PageSectionCopyWith(PageSection value, $Res Function(PageSection) _then) = _$PageSectionCopyWithImpl;
-@useResult
+@override @useResult
 $Res call({
-@override String? id,@override PageContentType? type,@override String? title,@override@PageContentConverter() List<AbstractPageContent>? children
+ String? id, String? title, List<PageContent>? children
 });
 
 
@@ -245,63 +368,70 @@ class _$PageSectionCopyWithImpl<$Res>
   final PageSection _self;
   final $Res Function(PageSection) _then;
 
-/// Create a copy of PageSection
+/// Create a copy of PageContent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? type = freezed,Object? title = freezed,Object? children = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? title = freezed,Object? children = freezed,}) {
   return _then(PageSection(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as PageContentType?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String?,children: freezed == children ? _self.children : children // ignore: cast_nullable_to_non_nullable
-as List<AbstractPageContent>?,
+as String?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String?,children: freezed == children ? _self._children : children // ignore: cast_nullable_to_non_nullable
+as List<PageContent>?,
   ));
 }
 
+
 }
 
-
-
-
 /// @nodoc
-mixin _$PageImage {
+@JsonSerializable()
+
+class PageImage implements PageContent {
+  const PageImage({this.id, this.fileId,  String? $type}): $type = $type ?? 'image';
+  factory PageImage.fromJson(Map<String, dynamic> json) => _$PageImageFromJson(json);
+
+@override final  String? id;
+ final  String? fileId;
+
+@JsonKey(name: 'type')
+final String $type;
 
 
-/// Create a copy of PageImage
+/// Create a copy of PageContent
 /// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
+@override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$PageImageCopyWith<PageImage> get copyWith => _$PageImageCopyWithImpl<PageImage>(this as PageImage, _$identity);
+$PageImageCopyWith<PageImage> get copyWith => _$PageImageCopyWithImpl<PageImage>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$PageImageToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
-  final _this = this as PageImage;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PageImage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.fileId, _this.fileId) || other.fileId == _this.fileId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PageImage&&(identical(other.id, id) || other.id == id)&&(identical(other.fileId, fileId) || other.fileId == fileId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-  final _this = this as PageImage;
-  return Object.hash(runtimeType,_this.id,_this.type,_this.fileId);
+    return Object.hash(runtimeType,id,fileId);
 }
 
 @override
 String toString() {
-  final _this = this as PageImage;
-  return 'PageImage(id: ${_this.id}, type: ${_this.type}, fileId: ${_this.fileId})';
+    return 'PageContent.image(id: $id, fileId: $fileId)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $PageImageCopyWith<$Res>  {
+abstract mixin class $PageImageCopyWith<$Res> implements $PageContentCopyWith<$Res> {
   factory $PageImageCopyWith(PageImage value, $Res Function(PageImage) _then) = _$PageImageCopyWithImpl;
-@useResult
+@override @useResult
 $Res call({
-@override String? id,@override PageContentType? type,@override String? fileId
+ String? id, String? fileId
 });
 
 
@@ -316,62 +446,70 @@ class _$PageImageCopyWithImpl<$Res>
   final PageImage _self;
   final $Res Function(PageImage) _then;
 
-/// Create a copy of PageImage
+/// Create a copy of PageContent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? type = freezed,Object? fileId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? fileId = freezed,}) {
   return _then(PageImage(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as PageContentType?,fileId: freezed == fileId ? _self.fileId : fileId // ignore: cast_nullable_to_non_nullable
+as String?,fileId: freezed == fileId ? _self.fileId : fileId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
 
+
 }
 
-
-
-
 /// @nodoc
-mixin _$PageNote {
+@JsonSerializable()
+
+class PageNote implements PageContent {
+  const PageNote({this.id, this.note, this.detailed,  String? $type}): $type = $type ?? 'note';
+  factory PageNote.fromJson(Map<String, dynamic> json) => _$PageNoteFromJson(json);
+
+@override final  String? id;
+ final  String? note;
+ final  bool? detailed;
+
+@JsonKey(name: 'type')
+final String $type;
 
 
-/// Create a copy of PageNote
+/// Create a copy of PageContent
 /// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
+@override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$PageNoteCopyWith<PageNote> get copyWith => _$PageNoteCopyWithImpl<PageNote>(this as PageNote, _$identity);
+$PageNoteCopyWith<PageNote> get copyWith => _$PageNoteCopyWithImpl<PageNote>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$PageNoteToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
-  final _this = this as PageNote;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PageNote&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.detailed, _this.detailed) || other.detailed == _this.detailed));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PageNote&&(identical(other.id, id) || other.id == id)&&(identical(other.note, note) || other.note == note)&&(identical(other.detailed, detailed) || other.detailed == detailed));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-  final _this = this as PageNote;
-  return Object.hash(runtimeType,_this.id,_this.type,_this.note,_this.detailed);
+    return Object.hash(runtimeType,id,note,detailed);
 }
 
 @override
 String toString() {
-  final _this = this as PageNote;
-  return 'PageNote(id: ${_this.id}, type: ${_this.type}, note: ${_this.note}, detailed: ${_this.detailed})';
+    return 'PageContent.note(id: $id, note: $note, detailed: $detailed)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $PageNoteCopyWith<$Res>  {
+abstract mixin class $PageNoteCopyWith<$Res> implements $PageContentCopyWith<$Res> {
   factory $PageNoteCopyWith(PageNote value, $Res Function(PageNote) _then) = _$PageNoteCopyWithImpl;
-@useResult
+@override @useResult
 $Res call({
-@override String? id,@override PageContentType? type,@override String? note,@override bool? detailed
+ String? id, String? note, bool? detailed
 });
 
 
@@ -386,20 +524,19 @@ class _$PageNoteCopyWithImpl<$Res>
   final PageNote _self;
   final $Res Function(PageNote) _then;
 
-/// Create a copy of PageNote
+/// Create a copy of PageContent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? type = freezed,Object? note = freezed,Object? detailed = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? note = freezed,Object? detailed = freezed,}) {
   return _then(PageNote(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as PageContentType?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as String?,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
 as String?,detailed: freezed == detailed ? _self.detailed : detailed // ignore: cast_nullable_to_non_nullable
 as bool?,
   ));
 }
 
-}
 
+}
 
 
 
@@ -438,11 +575,11 @@ String toString() {
 }
 
 /// @nodoc
-abstract mixin class $PageUnknownCopyWith<$Res>  {
+abstract mixin class $PageUnknownCopyWith<$Res> implements $PageContentCopyWith<$Res> {
   factory $PageUnknownCopyWith(PageUnknown value, $Res Function(PageUnknown) _then) = _$PageUnknownCopyWithImpl;
 @useResult
 $Res call({
-@override String? id,@override@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) PageContentType? type,@JsonKey(includeFromJson: false) Map<String, dynamic> json
+@override String? id, String? type, Map<String, dynamic>? json
 });
 
 
@@ -459,12 +596,12 @@ class _$PageUnknownCopyWithImpl<$Res>
 
 /// Create a copy of PageUnknown
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? type = freezed,Object? json = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? type = freezed,Object? json = freezed,}) {
   return _then(PageUnknown(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as PageContentType?,json: null == json ? _self.json : json // ignore: cast_nullable_to_non_nullable
-as Map<String, dynamic>,
+as String?,json: freezed == json ? _self.json : json // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>?,
   ));
 }
 

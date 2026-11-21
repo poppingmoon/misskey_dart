@@ -52,7 +52,7 @@ abstract mixin class $PagesCreateRequestCopyWith<$Res>  {
   factory $PagesCreateRequestCopyWith(PagesCreateRequest value, $Res Function(PagesCreateRequest) _then) = _$PagesCreateRequestCopyWithImpl;
 @useResult
 $Res call({
- String title, String name, String? summary,@PageContentConverter() List<AbstractPageContent> content, List<dynamic> variables, String script, String? eyeCatchingImageId, String? font, bool? alignCenter, bool? hideTitleWhenPinned, PageVisibility? visibility
+ String title, String name, String? summary, List<PageContent> content, List<dynamic> variables, String script, String? eyeCatchingImageId, String? font, bool? alignCenter, bool? hideTitleWhenPinned, PageVisibility? visibility
 });
 
 
@@ -75,7 +75,7 @@ title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nulla
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,summary: freezed == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as String?,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
-as List<AbstractPageContent>,variables: null == variables ? _self.variables : variables // ignore: cast_nullable_to_non_nullable
+as List<PageContent>,variables: null == variables ? _self.variables : variables // ignore: cast_nullable_to_non_nullable
 as List<dynamic>,script: null == script ? _self.script : script // ignore: cast_nullable_to_non_nullable
 as String,eyeCatchingImageId: freezed == eyeCatchingImageId ? _self.eyeCatchingImageId : eyeCatchingImageId // ignore: cast_nullable_to_non_nullable
 as String?,font: freezed == font ? _self.font : font // ignore: cast_nullable_to_non_nullable

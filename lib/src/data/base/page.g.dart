@@ -13,9 +13,7 @@ Page _$PageFromJson(Map<String, dynamic> json) => Page(
   userId: json['userId'] as String,
   user: UserLite.fromJson(json['user'] as Map<String, dynamic>),
   content: (json['content'] as List<dynamic>)
-      .map(
-        (e) => const PageContentConverter().fromJson(e as Map<String, dynamic>),
-      )
+      .map((e) => PageContent.fromJson(e as Map<String, dynamic>))
       .toList(),
   variables: (json['variables'] as List<dynamic>?)
       ?.map((e) => e as Map<String, dynamic>)
@@ -49,7 +47,7 @@ Map<String, dynamic> _$PageToJson(Page instance) => <String, dynamic>{
   'updatedAt': const DateTimeConverter().toJson(instance.updatedAt),
   'userId': instance.userId,
   'user': instance.user.toJson(),
-  'content': instance.content.map(const PageContentConverter().toJson).toList(),
+  'content': instance.content.map((e) => e.toJson()).toList(),
   'variables': ?instance.variables,
   'title': instance.title,
   'name': instance.name,
@@ -73,94 +71,55 @@ const _$PageVisibilityEnumMap = {
 
 PageText _$PageTextFromJson(Map<String, dynamic> json) => PageText(
   id: json['id'] as String?,
-  type:
-      $enumDecodeNullable(_$PageContentTypeEnumMap, json['type']) ??
-      PageContentType.text,
   text: json['text'] as String?,
+  $type: json['type'] as String?,
 );
 
 Map<String, dynamic> _$PageTextToJson(PageText instance) => <String, dynamic>{
   'id': ?instance.id,
-  'type': ?_$PageContentTypeEnumMap[instance.type],
   'text': ?instance.text,
-};
-
-const _$PageContentTypeEnumMap = {
-  PageContentType.text: 'text',
-  PageContentType.section: 'section',
-  PageContentType.image: 'image',
-  PageContentType.note: 'note',
-  PageContentType.textarea: 'textarea',
-  PageContentType.canvas: 'canvas',
-  PageContentType.button: 'button',
-  PageContentType.radioButton: 'radioButton',
-  PageContentType.textInput: 'textInput',
-  PageContentType.textareaInput: 'textareaInput',
-  PageContentType.numberInput: 'numberInput',
-  PageContentType.switcher: 'switch',
-  PageContentType.counter: 'counter',
-  PageContentType.condition: 'if',
-  PageContentType.post: 'post',
+  'type': instance.$type,
 };
 
 PageSection _$PageSectionFromJson(Map<String, dynamic> json) => PageSection(
   id: json['id'] as String?,
-  type:
-      $enumDecodeNullable(_$PageContentTypeEnumMap, json['type']) ??
-      PageContentType.section,
   title: json['title'] as String?,
   children: (json['children'] as List<dynamic>?)
-      ?.map(
-        (e) => const PageContentConverter().fromJson(e as Map<String, dynamic>),
-      )
+      ?.map((e) => PageContent.fromJson(e as Map<String, dynamic>))
       .toList(),
+  $type: json['type'] as String?,
 );
 
 Map<String, dynamic> _$PageSectionToJson(PageSection instance) =>
     <String, dynamic>{
       'id': ?instance.id,
-      'type': ?_$PageContentTypeEnumMap[instance.type],
       'title': ?instance.title,
-      'children': ?instance.children
-          ?.map(const PageContentConverter().toJson)
-          .toList(),
+      'children': ?instance.children?.map((e) => e.toJson()).toList(),
+      'type': instance.$type,
     };
 
 PageImage _$PageImageFromJson(Map<String, dynamic> json) => PageImage(
   id: json['id'] as String?,
-  type:
-      $enumDecodeNullable(_$PageContentTypeEnumMap, json['type']) ??
-      PageContentType.image,
   fileId: json['fileId'] as String?,
+  $type: json['type'] as String?,
 );
 
 Map<String, dynamic> _$PageImageToJson(PageImage instance) => <String, dynamic>{
   'id': ?instance.id,
-  'type': ?_$PageContentTypeEnumMap[instance.type],
   'fileId': ?instance.fileId,
+  'type': instance.$type,
 };
 
 PageNote _$PageNoteFromJson(Map<String, dynamic> json) => PageNote(
   id: json['id'] as String?,
-  type:
-      $enumDecodeNullable(_$PageContentTypeEnumMap, json['type']) ??
-      PageContentType.note,
   note: json['note'] as String?,
   detailed: json['detailed'] as bool?,
+  $type: json['type'] as String?,
 );
 
 Map<String, dynamic> _$PageNoteToJson(PageNote instance) => <String, dynamic>{
   'id': ?instance.id,
-  'type': ?_$PageContentTypeEnumMap[instance.type],
   'note': ?instance.note,
   'detailed': ?instance.detailed,
+  'type': instance.$type,
 };
-
-PageUnknown _$PageUnknownFromJson(Map<String, dynamic> json) => PageUnknown(
-  id: json['id'] as String?,
-  type: $enumDecodeNullable(
-    _$PageContentTypeEnumMap,
-    json['type'],
-    unknownValue: JsonKey.nullForUndefinedEnumValue,
-  ),
-);

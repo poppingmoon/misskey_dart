@@ -1,6 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:misskey_dart/misskey_dart.dart';
-import 'package:misskey_dart/src/converters/page_content_converter.dart';
 
 part 'pages_create_request.freezed.dart';
 part 'pages_create_request.g.dart';
@@ -11,7 +10,7 @@ class const PagesCreateRequest({
   required final String title,
   required final String name,
   final String? summary,
-  @PageContentConverter() required final List<AbstractPageContent> content,
+  required final List<PageContent> content,
   required final List<dynamic> variables,
   required final String script,
   final String? eyeCatchingImageId,
