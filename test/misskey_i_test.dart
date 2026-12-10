@@ -92,6 +92,18 @@ void main() async {
     expect(response.pinnedNoteIds, contains(note.id));
   });
 
+  test("revoke-token", () async {
+    final response = await userClient.apiService.post<Map<String, dynamic>>(
+      "miauth/gen-token",
+      {"session": null, "permission": []},
+    );
+    final token = response["token"] as String;
+    final client = getTestClient(token);
+    await client.ping();
+    await client.i.revokeToken(IRevokeTokenRequest(token: token));
+    await expectLater(client.ping(), throwsA(isA<MisskeyException>()));
+  });
+
   test("unpin", () async {
     final note = await userClient.createNote();
     await userClient.i.pin(IPinRequest(noteId: note.id));

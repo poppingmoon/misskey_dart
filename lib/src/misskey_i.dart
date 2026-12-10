@@ -86,6 +86,10 @@ class MisskeyI({required final ApiService _apiService}) {
     return MeDetailed.fromJson(response);
   }
 
+  Future<void> revokeToken(IRevokeTokenRequest request) async {
+    await _apiService.post("i/revoke-token", request.toJson());
+  }
+
   /// ノートのピン留めを解除します。
   Future<MeDetailed> unpin(IUnpinRequest request) async {
     final response = await _apiService.post<Map<String, dynamic>>(
